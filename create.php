@@ -19,8 +19,27 @@ function create($task, $priority, $conn)
 
     if($result) {
         header("Refresh: 2; url=index.php");
-        echo "succes added";
-        echo "will redirect to main page in 2 second";
+
+        echo "
+        <!DOCTYPE html>
+        <html lang='en'>
+        <head>
+            <meta charset='UTF-8'>
+            <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+            <title>Loading...</title>
+            <link rel='stylesheet' href='pico-main/css/pico.min.css'>
+        </head>
+        <body>
+            <main class='container' style='margin-top: 20vh; text-align: center;'>
+                <article>
+                    <h3 style='color: green;'>Task Created Successfully!</h3>
+                    <span aria-busy='true'>Redirecting you to main page...</span>
+                </article>
+            </main>
+        </body>
+        </html>
+        ";
+        
         exit;
     } else {
         echo mysqli_error($conn);
@@ -34,8 +53,9 @@ function create($task, $priority, $conn)
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="pico-main/css/pico.min.css">
 </head>
-<body>
+<body class="container" style="margin-top: 40px;">
     <form action="" method="post">
         <input type="text" name="task" placeholder="fill a task for todo">
         <label>select priorty</label>
